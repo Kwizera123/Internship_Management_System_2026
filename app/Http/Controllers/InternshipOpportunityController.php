@@ -29,7 +29,26 @@ class InternshipOpportunityController extends Controller
             }
 
         public function store(Request $request)
-            {
-                // We will add the saving logic here.
-            }
+        {
+            $validated = $request->validate([
+                'organization_id' => 'required|exists:organizations,id',
+                'title' => 'required|string|max:255',
+                'description' => 'required|string',
+                'location' => 'required|string|max:255',
+                'eligibility' => 'required|in:university,secondary,both',
+                'available_positions' => 'required|integer|min:1',
+                'application_deadline' => 'required|date|after_or_equal:today',
+            ]);
+
+            $validated['approval_status'] = 'pending';
+            $validated['publication_status'] = 'draft';
+            $validated['submitted_at'] = now();
+
+            InternshipOpportunity::create($validated);
+
+            return redirect()
+                ->route('admin.internship-opportunities')
+                ->with('success', 'Internship opportunity created successfully.');
+                    }
+
 }

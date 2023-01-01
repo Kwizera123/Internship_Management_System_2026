@@ -15,6 +15,24 @@
     <form action="{{ route('admin.internship-opportunities.store') }}" method="POST">
       @csrf
 
+      @if ($errors->any())
+
+        <div class="mt-4 rounded-lg bg-red-100 p-4 text-red-700">
+
+          <ul class="list-disc pl-5">
+
+            @foreach ($errors->all() as $error)
+
+              <li>{{ $error }}</li>
+
+            @endforeach
+
+          </ul>
+
+        </div>
+
+      @endif
+
       <div class="mt-6">
 
         <label for="organization_id" class="block text-sm font-medium text-gray-700">
@@ -26,7 +44,7 @@
           <option value="">Select an organization</option>
           @foreach ($organizations as $organization)
 
-            <option value="{{ $organization->id }}">
+            <option value="{{ $organization->id }}" @selected(old('organization_id') == $organization->id)>
               {{ $organization->name }}
             </option>
 
