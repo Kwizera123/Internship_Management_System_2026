@@ -73,11 +73,49 @@
               </td>
 
               <td class="px-4 py-3">
-                {{ $opportunity->approval_status }}
+                @if ($opportunity->approval_status === 'pending')
+
+                  <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800">
+                    Pending
+                  </span>
+
+                @elseif ($opportunity->approval_status === 'approved')
+
+                  <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+                    Approved
+                  </span>
+
+                @elseif ($opportunity->approval_status === 'rejected')
+
+                  <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-600">
+                    Rejected
+                  </span>
+
+                @endif
               </td>
 
               <td class="px-4 py-3">
-                {{ $opportunity->publication_status }}
+
+                @if ($opportunity->publication_status === 'draft')
+
+                  <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-700">
+                    Draft
+                  </span>
+
+                @elseif ($opportunity->publication_status === 'published')
+
+                  <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
+                    Published
+                  </span>
+
+                @elseif ($opportunity->publication_status === 'closed')
+
+                  <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-800">
+                    Closed
+                  </span>
+
+                @endif
+
               </td>
 
               <td class="px-4 py-3">
