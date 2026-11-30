@@ -108,6 +108,16 @@ Route::post('/admin/internship-opportunities', [InternshipOpportunityController:
     ->middleware(['auth', 'role:admin'])
     ->name('admin.internship-opportunities.store');
 
+Route::patch('/admin/internship-opportunities/{opportunity}/approve', [InternshipOpportunityController::class, 'approve'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-opportunities.approve');
+
+Route::patch('/admin/internship-opportunities/{opportunity}/reject', [InternshipOpportunityController::class, 'reject'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-opportunities.reject');
+
+
+
 
 
 Route::get('/student/dashboard', [DashboardController::class, 'student'])

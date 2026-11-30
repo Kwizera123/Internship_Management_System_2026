@@ -39,6 +39,7 @@
             <th class="px-4 py-3">Deadline</th>
             <th class="px-4 py-3">Approval</th>
             <th class="px-4 py-3">Publication</th>
+            <th class="px-4 py-3">Actions</th>
           </tr>
         </thead>
 
@@ -78,12 +79,47 @@
               <td class="px-4 py-3">
                 {{ $opportunity->publication_status }}
               </td>
+
+              <td class="px-4 py-3">
+                <div class="flex gap-2">
+
+                  @if ($opportunity->approval_status === 'pending')
+
+                    <form action="{{ route('admin.internship-opportunities.approve', $opportunity) }}" method="POST">
+                      @csrf
+                      @method('PATCH')
+
+                      <button type="submit" class="rounded-lg bg-green-600 px-3 py-2 text-sm text-white hover:bg-green-700">
+                        Approve
+                      </button>
+                    </form>
+
+                    <form action="{{ route('admin.internship-opportunities.reject', $opportunity) }}" method="POST">
+                      @csrf
+                      @method('PATCH')
+
+                      <button type="submit" class="rounded-lg bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700">
+                        Reject
+                      </button>
+                    </form>
+
+                  @else
+
+                    <span class="text-sm text-gray-500">
+                      No actions available
+                    </span>
+
+                  @endif
+
+                </div>
+              </td>
+
             </tr>
 
           @empty
 
             <tr>
-              <td colspan="8" class="px-4 py-8 text-center text-gray-500">
+              <td colspan="9" class="px-4 py-8 text-center text-gray-500">
                 No internship opportunities have been registered yet.
               </td>
             </tr>

@@ -51,4 +51,26 @@ class InternshipOpportunityController extends Controller
                 ->with('success', 'Internship opportunity created successfully.');
                     }
 
+        public function approve(InternshipOpportunity $opportunity)
+        {
+            $opportunity->update([
+                'approval_status' => 'approved',
+            ]);
+
+            return redirect()
+                ->route('admin.internship-opportunities')
+                ->with('success', 'Internship opportunity approved successfully.');
+        }
+
+        public function reject(InternshipOpportunity $opportunity)
+        {
+            $opportunity->update([
+                'approval_status' => 'rejected',
+            ]);
+
+            return redirect()
+                ->route('admin.internship-opportunities')
+                ->with('success', 'Internship opportunity rejected successfully.');
+        }
+
 }
