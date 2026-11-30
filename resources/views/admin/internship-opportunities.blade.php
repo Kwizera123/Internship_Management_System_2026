@@ -103,6 +103,28 @@
                       </button>
                     </form>
 
+                  @elseif ($opportunity->approval_status === 'approved' && $opportunity->publication_status === 'draft')
+
+                    <form action="{{ route('admin.internship-opportunities.publish', $opportunity) }}" method="POST">
+                      @csrf
+                      @method('PATCH')
+
+                      <button type="submit" class="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700">
+                        Publish
+                      </button>
+                    </form>
+
+                  @elseif ($opportunity->publication_status === 'published')
+
+                    <form action="{{ route('admin.internship-opportunities.close', $opportunity) }}" method="POST">
+                      @csrf
+                      @method('PATCH')
+
+                      <button type="submit" class="rounded-lg bg-gray-600 px-3 py-2 text-sm text-white hover:bg-gray-700">
+                        Close
+                      </button>
+                    </form>
+
                   @else
 
                     <span class="text-sm text-gray-500">

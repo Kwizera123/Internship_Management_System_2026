@@ -116,6 +116,14 @@ Route::patch('/admin/internship-opportunities/{opportunity}/reject', [Internship
     ->middleware(['auth', 'role:admin'])
     ->name('admin.internship-opportunities.reject');
 
+Route::patch('/admin/internship-opportunities/{opportunity}/publish', [InternshipOpportunityController::class, 'publish'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-opportunities.publish');
+
+Route::patch('/admin/internship-opportunities/{opportunity}/close', [InternshipOpportunityController::class, 'close'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-opportunities.close');
+
 
 
 

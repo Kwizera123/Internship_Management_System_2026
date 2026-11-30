@@ -73,4 +73,39 @@ class InternshipOpportunityController extends Controller
                 ->with('success', 'Internship opportunity rejected successfully.');
         }
 
+    public function publish(InternshipOpportunity $opportunity)
+        {
+            if ($opportunity->approval_status !== 'approved') {
+                return redirect()
+                    ->route('admin.internship-opportunities')
+                    ->with('error', 'Only approved opportunities can be published.');
+            }
+
+            $opportunity->update([
+                'publication_status' => 'published',
+            ]);
+
+            return redirect()
+                ->route('admin.internship-opportunities')
+                ->with('success', 'Internship opportunity published successfully.');
+        }
+
+
+        public function close(InternshipOpportunity $opportunity)
+        {
+            if ($opportunity->publication_status !== 'published') {
+                return redirect()
+                    ->route('admin.internship-opportunities')
+                    ->with('error', 'Only published opportunities can be closed.');
+            }
+
+            $opportunity->update([
+                'publication_status' => 'closed',
+            ]);
+
+            return redirect()
+                ->route('admin.internship-opportunities')
+                ->with('success', 'Internship opportunity closed successfully.');
+        }
+
 }
