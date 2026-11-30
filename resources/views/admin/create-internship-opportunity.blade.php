@@ -51,6 +51,10 @@
           @endforeach
         </select>
 
+        @error('organization_id')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+
       </div>
 
       <div class="mt-6">
@@ -59,9 +63,12 @@
           Internship Title
         </label>
 
-        <input type="text" name="title" id="title" placeholder="e.g. Software Development Intern"
-          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
+        <input type="text" name="title" id="title" value="{{ old('title') }}"
+          placeholder="e.g. Software Development Intern" class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
 
+        @error('title')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
       </div>
 
       <div class="mt-6">
@@ -72,8 +79,11 @@
 
         <textarea name="description" id="description" rows="5"
           placeholder="Describe the internship responsibilities and activities..."
-          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2"></textarea>
+          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">{{ old('description') }}</textarea>
 
+        @error('description')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
       </div>
 
       <div class="mt-6">
@@ -82,9 +92,12 @@
           Internship Location
         </label>
 
-        <input type="text" name="location" id="location" placeholder="e.g. Kigali, Rwanda"
+        <input type="text" name="location" id="location" value="{{ old('location') }}" placeholder="e.g. Kigali, Rwanda"
           class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
 
+        @error('location')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
       </div>
 
 
@@ -96,10 +109,24 @@
 
         <select name="eligibility" id="eligibility" class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
           <option value="">Select student eligibility</option>
-          <option value="university">University Students</option>
-          <option value="secondary">Secondary School Students</option>
-          <option value="both">Both University and Secondary School Students</option>
+
+          <option value="university" @selected(old('eligibility') == 'university')>
+            University Students
+          </option>
+
+          <option value="secondary" @selected(old('eligibility') == 'secondary')>
+            Secondary School Students
+          </option>
+
+          <option value="both" @selected(old('eligibility') == 'both')>
+            Both University and Secondary School Students
+          </option>
+
         </select>
+
+        @error('eligibility')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
 
       </div>
 
@@ -109,9 +136,12 @@
           Available Positions
         </label>
 
-        <input type="number" name="available_positions" id="available_positions" min="1" placeholder="e.g. 5"
-          class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
+        <input type="number" name="available_positions" value="{{ old('available_positions') }}" id="available_positions"
+          min="1" placeholder="e.g. 5" class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
 
+        @error('available_positions')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
       </div>
 
       <div class="mt-6">
@@ -120,9 +150,12 @@
           Application Deadline
         </label>
 
-        <input type="date" name="application_deadline" id="application_deadline"
+        <input type="date" name="application_deadline" id="application_deadline" value="{{ old('application_deadline') }}"
           class="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2">
 
+        @error('application_deadline')
+          <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
       </div>
 
       <div class="mt-8">
