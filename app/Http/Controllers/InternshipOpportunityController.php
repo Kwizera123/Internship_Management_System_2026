@@ -8,14 +8,42 @@ use App\Models\Organization;
 
 class InternshipOpportunityController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $opportunities = InternshipOpportunity::with('organization')
+        $query = InternshipOpportunity::with('organization');
+
+        if ($request->filled('search')) {
+        $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('organization_id')) {
+            $query->where('organization_id', $request->organization_id);
+        }
+
+        if ($request->filled('eligibility')) {
+            $query->where('eligibility', $request->eligibility);
+        }
+
+        if ($request->filled('approval_status')) {
+            $query->where('approval_status', $request->approval_status);
+        }
+
+        if ($request->filled('publication_status')) {
+            $query->where('publication_status', $request->publication_status);
+        }
+
+
+
+        $opportunities = $query
             ->orderBy('created_at', 'desc')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString(); 
+
+        $organizations = Organization::orderBy('name')->get();
 
         return view('admin.internship-opportunities', [
             'opportunities' => $opportunities,
+            'organizations' => $organizations,
         ]);
     }
 

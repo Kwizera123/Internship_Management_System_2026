@@ -14,9 +14,153 @@
       </div>
     @endif
 
+    @if (session('error'))
+      <div class="mt-4 rounded-lg bg-red-100 p-4 text-red-700">
+        {{ session('error') }}
+      </div>
+    @endif
+
     <p class="mt-2 text-gray-600">
       Manage internship opportunities submitted by organizations.
     </p>
+
+    <form action="{{ route('admin.internship-opportunities') }}" method="GET"
+      class="mt-6 rounded-xl border border-gray-200 bg-white p-5">
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+        <div>
+          <label for="search" class="mb-2 mt-5 block text-sm font-medium text-gray-700">
+            Search by Opportunity Title
+          </label>
+
+          <input type="text" name="search" id="search" value="{{ request('search') }}"
+            placeholder="Enter opportunity title..."
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-blue-500 focus:ring-blue-500">
+        </div>
+
+
+
+        <div class="mt-5">
+          <label for="organization_id" class="mb-2 block text-sm font-medium text-gray-700">
+            Filter by Organization
+          </label>
+
+          <select name="organization_id" id="organization_id"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm">
+
+            <option value="">All Organizations</option>
+
+            @foreach ($organizations as $organization)
+              <option value="{{ $organization->id }}" @selected(request('organization_id') == $organization->id)>
+                {{ $organization->name }}
+              </option>
+            @endforeach
+
+          </select>
+        </div>
+
+
+
+
+
+        <div class="mt-5">
+          <label for="eligibility" class="mb-2 block text-sm font-medium text-gray-700">
+            Filter by Eligibility
+          </label>
+
+          <select name="eligibility" id="eligibility" class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm">
+
+            <option value="">All Eligibility Types</option>
+
+            <option value="university" @selected(request('eligibility') === 'university')>
+              University Students
+            </option>
+
+            <option value="secondary" @selected(request('eligibility') === 'secondary')>
+              Secondary School Students
+            </option>
+
+            <option value="both" @selected(request('eligibility') === 'both')>
+              Both
+            </option>
+
+          </select>
+        </div>
+
+        <div class="mt-5">
+          <label for="approval_status" class="mb-2 block text-sm font-medium text-gray-700">
+            Filter by Approval Status
+          </label>
+
+          <select name="approval_status" id="approval_status"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm">
+
+            <option value="">All Approval Statuses</option>
+
+            <option value="pending" @selected(request('approval_status') === 'pending')>
+              Pending
+            </option>
+
+            <option value="approved" @selected(request('approval_status') === 'approved')>
+              Approved
+            </option>
+
+            <option value="rejected" @selected(request('approval_status') === 'rejected')>
+              Rejected
+            </option>
+
+          </select>
+        </div>
+
+
+        <div class="mt-5">
+          <label for="publication_status" class="mb-2 block text-sm font-medium text-gray-700">
+            Filter by Publication Status
+          </label>
+
+          <select name="publication_status" id="publication_status"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm">
+
+            <option value="">All Publication Statuses</option>
+
+            <option value="draft" @selected(request('publication_status') === 'draft')>
+              Draft
+            </option>
+
+            <option value="published" @selected(request('publication_status') === 'published')>
+              Published
+            </option>
+
+            <option value="closed" @selected(request('publication_status') === 'closed')>
+              Closed
+            </option>
+
+          </select>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+
+
+
+          <button type="submit"
+            class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+            Search
+          </button>
+
+
+
+          <a href="{{ route('admin.internship-opportunities') }}"
+            class="inline-flex items-center justify-center rounded-lg bg-gray-600 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-900">
+            Clear Filters
+          </a>
+
+        </div>
+
+      </div>
+    </form>
+
+
 
     <div class="mt-6">
       <a href="{{ route('admin.internship-opportunities.create') }}"
@@ -51,27 +195,21 @@
               <td class="px-4 py-3">
                 {{ $opportunity->id }}
               </td>
-
               <td class="px-4 py-3">
                 {{ $opportunity->title }}
               </td>
-
               <td class="px-4 py-3">
                 {{ $opportunity->organization->name }}
               </td>
-
               <td class="px-4 py-3">
                 {{ $opportunity->eligibility }}
               </td>
-
               <td class="px-4 py-3">
                 {{ $opportunity->available_positions }}
               </td>
-
               <td class="px-4 py-3">
                 {{ $opportunity->application_deadline }}
               </td>
-
               <td class="px-4 py-3">
                 @if ($opportunity->approval_status === 'pending')
 
