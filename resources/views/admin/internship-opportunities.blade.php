@@ -318,7 +318,19 @@
 
             <tr>
               <td colspan="9" class="px-4 py-8 text-center text-gray-500">
-                No internship opportunities have been registered yet.
+
+                @if (
+                    request()->filled('search') ||
+                    request()->filled('organization_id') ||
+                    request()->filled('eligibility') ||
+                    request()->filled('approval_status') ||
+                    request()->filled('publication_status')
+                  )
+                  No internship opportunities match your selected filters.
+                @else
+                  No internship opportunities have been registered yet.
+                @endif
+
               </td>
             </tr>
 
