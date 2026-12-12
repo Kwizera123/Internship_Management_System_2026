@@ -21,6 +21,7 @@ class Student extends Model
         'last_name',
         'student_type',
         'institution_id',
+        'user_id',
     ];
     
 
@@ -47,6 +48,11 @@ class Student extends Model
       public function internshipApplications(): HasMany
     {
         return $this->hasMany(InternshipApplication::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     
