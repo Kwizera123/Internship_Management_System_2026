@@ -55,18 +55,14 @@
             </p>
 
             <p class="text-gray-600 mt-2">
-              Application Deadline:
-              {{ $opportunity->application_deadline->format('d M Y') }}
-            </p>
-
-            <p class="text-gray-600 mt-2">
               Eligibility: {{ ucfirst($opportunity->eligibility) }}
             </p>
 
             <div class="mt-6">
-              <button class="bg-blue-600 text-white px-4 py-2 rounded">
+              <a href="{{ route('student.internship-applications.create', $opportunity->id) }}"
+                class="bg-blue-600 text-white px-4 py-2 rounded">
                 Apply Now
-              </button>
+              </a>
             </div>
 
 
