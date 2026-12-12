@@ -21,6 +21,14 @@ class InternshipOpportunity extends Model
         'submitted_at',
         ];
 
+         protected function casts(): array
+             {
+                    return [
+                        'application_deadline' => 'date',
+                        'submitted_at' => 'datetime',
+                    ];
+        }
+
         public function organization(): BelongsTo
             {
                 return $this->belongsTo(Organization::class);
@@ -30,4 +38,6 @@ class InternshipOpportunity extends Model
         {
             return $this->hasMany(InternshipApplication::class);
         }
+
+      
 }
