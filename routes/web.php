@@ -135,6 +135,11 @@ Route::get('/student/internship-opportunities/{opportunity}/apply', [InternshipA
     ->middleware(['auth', 'role:student'])
     ->name('student.internship-applications.create');
 
+Route::post('/student/internship-opportunities/{opportunity}/apply', [InternshipApplicationController::class, 'store'])
+    ->middleware(['auth', 'role:student'])
+    ->name('student.internship-applications.store');
+
+
 
 
 Route::get('/student/dashboard', [DashboardController::class, 'student'])
