@@ -16,6 +16,13 @@ class InternshipApplication extends Model
         'submitted_at',
     ];
 
+    protected function casts(): array
+{
+    return [
+        'submitted_at' => 'datetime',
+    ];
+}
+
         public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);

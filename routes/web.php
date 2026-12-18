@@ -7,7 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\InternshipOpportunityController;
 use App\Http\Controllers\InternshipApplicationController;
-
+use App\Http\Controllers\Admin\InternshipApplicationController as AdminInternshipApplicationController;
 
 
 Route::get('/', [HomeController::class, 'index']);
@@ -139,10 +139,11 @@ Route::get('/admin/internship-applications', [InternshipApplicationController::c
     
 
 
-Route::get('/admin/internship-applications', [InternshipApplicationController::class, 'index'])
+
+Route::get('/admin/internship-applications', [AdminInternshipApplicationController::class, 'index'])
     ->middleware(['auth', 'role:admin'])
     ->name('admin.internship-applications');
-    
+
 
 Route::get('/student/internship-opportunities/{opportunity}/apply', [InternshipApplicationController::class, 'create'])
     ->middleware(['auth', 'role:student'])
