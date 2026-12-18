@@ -8,6 +8,18 @@
             Apply for Internship
         </h1>
 
+        @if (session('success'))
+            <div class="bg-green-100 text-green-800 p-4 rounded-lg mb-6">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="bg-red-100 text-red-800 p-4 rounded-lg mb-6">
+                {{ session('error') }}
+            </div>
+        @endif
+
 
         <div class="bg-white shadow rounded-lg p-6">
 
@@ -19,7 +31,7 @@
                 Organization: {{ $opportunity->organization->name }}
             </p>
 
-            <p class="text-gray-600 mt-2">
+            <p class=" text-gray-600 mt-2">
                 Location: {{ $opportunity->location }}
             </p>
 
@@ -36,7 +48,9 @@
                 Your Application
             </h2>
 
-            <form method="POST">
+
+
+            <form method="POST" action="{{ route('student.internship-applications.store', $opportunity->id) }}">
 
                 @csrf
 
@@ -47,7 +61,7 @@
                     </label>
 
                     <textarea id="cover_letter" name="cover_letter" rows="6"
-                        class="w-full border border-gray-300 rounded-lg p-3"
+                        class=" w-full border border-gray-300 rounded-lg p-3"
                         placeholder="Explain why you are interested in this internship..."></textarea>
 
                 </div>

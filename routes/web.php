@@ -9,6 +9,7 @@ use App\Http\Controllers\InternshipOpportunityController;
 use App\Http\Controllers\InternshipApplicationController;
 
 
+
 Route::get('/', [HomeController::class, 'index']);
 Route::get('/hello', [HomeController::class, 'hello']);
 Route::get('/student', [HomeController::class, 'student']);
@@ -130,6 +131,18 @@ Route::patch('/admin/internship-opportunities/{opportunity}/close', [InternshipO
 Route::get('/student/internship-opportunities', [InternshipApplicationController::class, 'index'])
     ->middleware(['auth', 'role:student'])
     ->name('student.internship-opportunities');
+
+
+Route::get('/admin/internship-applications', [InternshipApplicationController::class, 'index'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-applications');
+    
+
+
+Route::get('/admin/internship-applications', [InternshipApplicationController::class, 'index'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-applications');
+    
 
 Route::get('/student/internship-opportunities/{opportunity}/apply', [InternshipApplicationController::class, 'create'])
     ->middleware(['auth', 'role:student'])

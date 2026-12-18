@@ -8,6 +8,18 @@
       Available Internship Opportunities
     </h1>
 
+    @if (session('success'))
+      <div class="bg-green-100 text-green-800 p-4 rounded-lg mb-6">
+        {{ session('success') }}
+      </div>
+    @endif
+
+    @if (session('error'))
+      <div class="bg-red-100 text-red-800 p-4 rounded-lg mb-6">
+        {{ session('error') }}
+      </div>
+    @endif
+
     @if ($opportunities->isEmpty())
 
       <p class="text-gray-600">
