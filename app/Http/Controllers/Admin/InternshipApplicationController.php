@@ -17,4 +17,14 @@ class InternshipApplicationController extends Controller
 
         return view('admin.internship-applications', compact('applications'));
         }
-}
+
+        public function show(InternshipApplication $application)
+            {
+                $application->load([
+                    'student',
+                    'internshipOpportunity.organization',
+                ]);
+
+                return view('admin.show-internship-application', compact('application'));
+            } 
+    }

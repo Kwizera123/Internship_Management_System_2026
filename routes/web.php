@@ -136,6 +136,10 @@ Route::get('/student/internship-opportunities', [InternshipApplicationController
 Route::get('/admin/internship-applications', [InternshipApplicationController::class, 'index'])
     ->middleware(['auth', 'role:admin'])
     ->name('admin.internship-applications');
+
+Route::get('/admin/internship-applications/{application}', [AdminInternshipApplicationController::class, 'show'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.internship-applications.show');
     
 
 

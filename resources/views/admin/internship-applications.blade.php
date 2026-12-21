@@ -32,6 +32,7 @@
               <th class="p-3 text-left">Organization</th>
               <th class="p-3 text-left">Status</th>
               <th class="p-3 text-left">Submitted At</th>
+              <th class="p-3 text-left">Action</th>
             </tr>
 
           </thead>
@@ -61,6 +62,12 @@
 
                 <td class="p-3">
                   {{ $application->submitted_at?->format('F j, Y') ?? 'N/A' }}
+                </td>
+
+                <td class="p-3">
+                  <a href="#" class="text-blue-600 hover:underline">
+                    View
+                  </a>
                 </td>
 
               </tr>
