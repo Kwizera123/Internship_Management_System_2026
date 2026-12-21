@@ -8,6 +8,12 @@
       Internship Application Details
     </h1>
 
+    @if (session('success'))
+      <div class="bg-green-100 text-green-800 p-4 rounded-lg mb-6">
+        {{ session('success') }}
+      </div>
+    @endif
+
     <div class="bg-white shadow rounded-lg p-6 mb-6">
 
       <h2 class="text-xl font-bold mb-4">
@@ -89,6 +95,47 @@
       </p>
 
     </div>
+
+
+<div class="bg-white shadow rounded-lg p-6 mb-6">
+
+    <h2 class="text-xl font-bold mb-4">
+        Review Application
+    </h2>
+
+    <form method="POST"
+          action="{{ route('admin.internship-applications.update-status', $application->id) }}">
+
+        @csrf
+        @method('PATCH')
+
+        <div class="mb-4">
+
+            <label for="status" class="block font-medium mb-2">
+                Update Application Status
+            </label>
+
+            <select name="status" id="status"
+                    class="w-full border border-gray-300 rounded-lg p-3">
+
+                <option value="under_review">Under Review</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+
+            </select>
+
+        </div>
+
+        <button type="submit"
+                class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+            Update Status
+        </button>
+
+    </form>
+
+</div>
+
+
 
     <div class="mt-6">
 

@@ -27,4 +27,17 @@ class InternshipApplicationController extends Controller
 
                 return view('admin.show-internship-application', compact('application'));
             } 
+
+            public function updateStatus(Request $request, InternshipApplication $application)
+                {
+                    $validated = $request->validate([
+                        'status' => ['required', 'in:under_review,accepted,rejected'],
+                    ]);
+
+                    $application->update([
+                        'status' => $validated['status'],
+                    ]);
+
+                    return back()->with('success', 'Application status updated successfully.');
+                }
     }
