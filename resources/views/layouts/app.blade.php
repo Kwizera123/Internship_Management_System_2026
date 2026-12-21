@@ -48,7 +48,8 @@
             Student
           </a>
 
-          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+          <a href="{{ route('admin.internship-applications') }}"
+            class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
             Internship
           </a>
 

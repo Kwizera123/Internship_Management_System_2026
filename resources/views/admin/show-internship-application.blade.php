@@ -90,6 +90,18 @@
 
     </div>
 
+    <div class="mt-6">
+
+      <a href="{{ route('admin.internship-applications') }}"
+        class="bg-gray-600 text-white px-5 py-2 rounded-lg hover:bg-gray-700">
+        Back to Applications
+      </a>
+
+    </div>
+
+
+
+
   </div>
 
 @endsection

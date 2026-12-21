@@ -65,9 +65,12 @@
                 </td>
 
                 <td class="p-3">
-                  <a href="#" class="text-blue-600 hover:underline">
+
+                  <a href="{{ route('admin.internship-applications.show', $application->id) }}"
+                    class="text-blue-600 hover:underline">
                     View
                   </a>
+
                 </td>
 
               </tr>
