@@ -62,10 +62,6 @@
 
           </div>
 
-          <p class="mt-4 font-medium">
-            Application Status:
-
-
 
         </div>
 
