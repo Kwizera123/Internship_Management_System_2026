@@ -144,6 +144,11 @@ Route::get('/admin/internship-applications/{application}', [AdminInternshipAppli
 Route::patch('/admin/internship-applications/{application}/status', [AdminInternshipApplicationController::class, 'updateStatus'])
     ->middleware(['auth', 'role:admin'])
     ->name('admin.internship-applications.update-status');
+
+
+Route::get('/student/my-applications', [InternshipApplicationController::class, 'myApplications'])
+    ->middleware(['auth', 'role:student'])
+    ->name('student.my-applications');
     
 
 

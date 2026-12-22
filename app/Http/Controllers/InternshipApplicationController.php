@@ -33,6 +33,20 @@ class InternshipApplicationController extends Controller
             return view('student.internship-opportunities', compact('opportunities'));
         }
 
+        public function myApplications()
+        {
+            $student = Auth::user()->student;
+
+            $applications = InternshipApplication::with([
+                'internshipOpportunity.organization',
+            ])
+                ->where('student_id', $student->id)
+                ->latest()
+                ->get();
+
+            return view('student.my-applications', compact('applications'));
+        }
+
 
         public function create(InternshipOpportunity $opportunity)
         {
