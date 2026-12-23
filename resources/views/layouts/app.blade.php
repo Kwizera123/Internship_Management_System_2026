@@ -49,7 +49,7 @@
           </a>
 
           <a href="{{ route('admin.internship-applications') }}"
-            class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+            class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-green-400 hover:text-white">
             Internship
           </a>
 
@@ -59,19 +59,20 @@
 
         @else
 
-          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-green-700 hover:text-white">
             My Profile
           </a>
 
-          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+          <a href="{{ route('student.internship-opportunities') }}"
+            class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-green-700 hover:text-white">
             Internship
           </a>
 
-          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-green-700 hover:text-white">
             My Fees
           </a>
 
-          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
+          <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-blue-700 hover:text-white">
             Payment History
           </a>
 
