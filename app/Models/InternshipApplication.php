@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use App\Models\Student;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
 
 class InternshipApplication extends Model
 {
@@ -31,5 +32,10 @@ class InternshipApplication extends Model
      public function internshipOpportunity(): BelongsTo
     {
         return $this->belongsTo(InternshipOpportunity::class);
+    }
+
+    public function internship(): HasOne
+    {
+        return $this->hasOne(Internship::class);
     }
 }
