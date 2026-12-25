@@ -53,6 +53,11 @@
             Available Internship Applications
           </a>
 
+          <a href="{{ route('admin.internships') }}"
+            class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-green-700 hover:text-white">
+            Internship Placements
+          </a>
+
           <a href="#" class="block rounded-lg px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 hover:text-white">
             Payments
           </a>
